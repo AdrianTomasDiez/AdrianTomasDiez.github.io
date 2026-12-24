@@ -40,12 +40,11 @@ Carpeta del portfolio: `C:\Proyectos IA\portfolio-juegos`
   - Regenerar cuando avance el rediseño visual (*It Takes Two* + *Ratchet & Clank* + luz/tono de *Psychonauts 2*).
 
 ### 4. Subir web, repositorios y Releases a GitHub
-- [ ] Elevar el diseño de `C:\Proyectos IA\portfolio-juegos` para que luzca como un **estudio profesional (AT33)**: branding sólido, tipografía limpia, animaciones finas, sección de juegos, galería sin HUD, lore y descargas funcionales.
-- [ ] Crear repositorio `AdrianTomasDiez/AdrianTomasDiez.github.io` y subir el portfolio con GitHub Pages activo.
-- [ ] Crear/preparar repositorios (públicos o solo para Releases + README + capturas) para:
-  - `Demiurgo` → empaquetar `.zip` desde `C:\Proyectos IA\Unreal Game\Demiurgo\Paquete\Windows` (NO subir `.exe` suelto en Git; usar **GitHub Releases**, límite 2 GB/archivo).
-  - `KoroVerse` → empaquetar `.zip` desde `C:\Proyectos IA\KoroVerse\exportado\KoroVerse.exe` (~125 MB) y subirlo a **GitHub Releases**.
-- [ ] Actualizar los enlaces reales de `downloadUrl` en `app.js` y comprobar que todos descargan de verdad.
+- [x] Crear repositorio `AdrianTomasDiez/AdrianTomasDiez.github.io` y subir el portfolio con GitHub Pages activo (HTTPS: `https://adriantomasdiez.github.io/`).
+- [x] Crear repositorio `AdrianTomasDiez/KoroVerse`, README, capturas y Release **`v1.0.0`** (`KoroVerse-Windows.zip`, 59,6 MB).
+- [x] Crear repositorio `AdrianTomasDiez/Demiurgo`, README, capturas y Release **`v1.0.0`** (`Demiurgo-Windows.zip`, 701,9 MB).
+- [x] Enlaces de descarga reales activos en `app.js`.
+- [ ] (Opcional) Elevar aún más el acabado visual/logo SVG de **AT33** y crear fichas espejo en **itch.io**.
 
 ---
 
