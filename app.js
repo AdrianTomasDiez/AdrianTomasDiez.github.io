@@ -28,7 +28,7 @@ const GAMES = [
       { k: 'Estado', v: 'Versión jugable' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/Demiurgo/releases/latest',
-    dlNote: 'Sube el .zip de Demiurgo a GitHub Releases del repo Demiurgo para activar la descarga directa.'
+    dlNote: 'Descarga directa desde GitHub Releases (archivo .zip). En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'koroverse',
@@ -58,7 +58,7 @@ const GAMES = [
       { k: 'Estado', v: 'Exportado (Windows)' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/KoroVerse/releases/latest',
-    dlNote: 'Sube el .zip de KoroVerse.exe a GitHub Releases del repo KoroVerse para activar la descarga directa.'
+    dlNote: 'Descarga directa desde GitHub Releases (~60 MB .zip). En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'igorsouls',
