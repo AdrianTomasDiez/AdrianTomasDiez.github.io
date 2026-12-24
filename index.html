@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AT33 — Estudio de Videojuegos Indie</title>
+  <meta name="description" content="AT33: estudio independiente de videojuegos creados con Unreal Engine 5.9, Godot 4.8, Blender y Claude. Demiurgo, KoroVerse e IgorSouls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <span class="brand-dot"></span>
+      <span>AT33</span>
+    </a>
+    <nav class="nav">
+      <a href="#juegos">Juegos</a>
+      <a href="#galeria">Renders</a>
+      <a href="#sobre">Proceso</a>
+      <a class="nav-cta" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        Desarrollo indie + IA · Unreal Engine 5.9 · Godot 4.8
+      </div>
+      <h1 class="hero-title reveal">
+        Mundos propios.<br />
+        <span class="gradient-text">Hechos desde cero.</span>
+      </h1>
+      <p class="hero-sub reveal">
+        <strong>AT33</strong> es un estudio independiente experimental donde cada juego nace desde cero
+        junto a Claude: exploración cósmica, RPG pixel-art y acción Souls-like estilizada.
+        Explora los renders, lee el lore y descarga las versiones jugables.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#juegos">Ver proyectos</a>
+        <a class="btn btn-ghost" href="#galeria">Explorar renders</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <strong>3</strong>
+          <span>Proyectos</span>
+        </div>
+        <div class="stat">
+          <strong>2</strong>
+          <span>Jugables ahora</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Arte y código propios</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="juegos" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Catálogo</p>
+        <h2>Juegos</h2>
+        <p class="section-desc">
+          Haz clic en cualquier proyecto para abrir la galería de capturas en alta resolución,
+          leer el lore completo y acceder a la descarga directa para Windows.
+        </p>
+      </div>
+      <div id="games-grid" class="games-grid"></div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Showcase</p>
+        <h2>Galería de renders y capturas</h2>
+        <p class="section-desc">
+          Capturas reales tomadas directamente dentro de Unreal Engine 5.9 y Godot 4.8.
+          Pulsa en cualquiera para abrirla a pantalla completa.
+        </p>
+      </div>
+      <div class="filter-bar reveal" id="gallery-filters">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="demiurgo">Demiurgo</button>
+        <button class="chip" data-filter="koroverse">KoroVerse</button>
+        <button class="chip" data-filter="igorsouls">IgorSouls</button>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="about-card reveal">
+        <div>
+          <p class="eyebrow">Cómo están hechos</p>
+          <h2>Desarrollo experimental con Claude</h2>
+          <p>
+            Cada juego nace como un experimento completo: diseño de mecánicas, programación,
+            modelado 3D en Blender, materiales, audio procedural y pruebas automáticas.
+            El objetivo es construir experiencias jugables de principio a fin, con personalidad propia
+            y sin depender de assets comprados.
+          </p>
+          <p class="note-smartscreen">
+            <strong>Sobre las descargas en Windows:</strong> al ser ejecutables indie sin certificado
+            comercial de firma de código, Windows SmartScreen puede mostrar un aviso preventivo.
+            Para jugar, pulsa <em>«Más información» → «Ejecutar de todas formas»</em>.
+            Todos los archivos se suben directamente a <strong>GitHub Releases</strong> con suma SHA-256 pública.
+          </p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-pill">Unreal Engine 5.9</div>
+          <div class="stack-pill">Godot 4.8</div>
+          <div class="stack-pill">Blender 5.2</div>
+          <div class="stack-pill">C++</div>
+          <div class="stack-pill">Python</div>
+          <div class="stack-pill">Claude</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 AT33 · Estudio indie · Publicado en GitHub Pages</p>
+    <div class="footer-links">
+      <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle de juego -->
+  <div id="game-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Cerrar">×</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+        <button class="carousel-btn prev" id="modal-prev" aria-label="Anterior">‹</button>
+        <button class="carousel-btn next" id="modal-next" aria-label="Siguiente">›</button>
+        <div id="modal-thumbs" class="modal-thumbs"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-status" class="status-pill"></span>
+          <span id="modal-engine" class="engine-pill"></span>
+        </div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-tagline" class="modal-tagline"></p>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="resumen">Resumen</button>
+          <button class="tab" data-tab="lore">Lore</button>
+          <button class="tab" data-tab="tecnico">Técnico</button>
+        </div>
+
+        <div id="tab-resumen" class="tab-panel active">
+          <p id="modal-desc"></p>
+          <ul id="modal-features" class="feature-list"></ul>
+        </div>
+        <div id="tab-lore" class="tab-panel">
+          <p id="modal-lore"></p>
+        </div>
+        <div id="tab-tecnico" class="tab-panel">
+          <div id="modal-specs" class="specs-grid"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modal-download" class="btn btn-primary" href="#" target="_blank" rel="noopener">Descargar para Windows</a>
+          <span id="modal-dl-note" class="dl-note"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox pantalla completa -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="modal-close" id="lightbox-close" aria-label="Cerrar">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
