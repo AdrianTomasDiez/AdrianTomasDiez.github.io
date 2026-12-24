@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AT33 — Estudio de Videojuegos Indie</title>
-  <meta name="description" content="AT33: estudio independiente de videojuegos creados con Unreal Engine 5.9, Godot 4.8, Blender y Claude. Demiurgo, KoroVerse e IgorSouls." />
+  <title>AT33 — Estudio Independiente de Videojuegos</title>
+  <meta name="description" content="AT33 es un estudio indie experimental que desarrolla mundos propios con Unreal Engine 5.9, Godot 4.8, Blender 5.2 y Claude. Descarga Demiurgo y KoroVerse." />
+  <link rel="icon" type="image/svg+xml" href="assets/at33-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,64 +13,79 @@
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
   <div class="ambient ambient-a" aria-hidden="true"></div>
   <div class="ambient ambient-b" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#inicio">
-      <span class="brand-dot"></span>
-      <span>AT33</span>
+      <img src="assets/at33-logo.svg" alt="AT33" class="brand-logo" />
+      <div class="brand-text">
+        <strong>AT33</strong>
+        <span>Indie Game Studio</span>
+      </div>
     </a>
     <nav class="nav">
-      <a href="#juegos">Juegos</a>
-      <a href="#galeria">Renders</a>
-      <a href="#sobre">Proceso</a>
-      <a class="nav-cta" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
+      <a href="#juegos">Catálogo</a>
+      <a href="#galeria">Galería</a>
+      <a href="#estudio">Estudio</a>
+      <a class="nav-cta" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
   <main>
     <section id="inicio" class="hero">
-      <div class="hero-badge reveal">
-        <span class="pulse"></span>
-        Desarrollo indie + IA · Unreal Engine 5.9 · Godot 4.8
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge reveal">
+            <span class="pulse"></span>
+            AT33 · 2 juegos descargables gratis para Windows
+          </div>
+          <h1 class="hero-title reveal">
+            Creamos mundos<br />
+            <span class="gradient-text">con identidad propia.</span>
+          </h1>
+          <p class="hero-sub reveal">
+            <strong>AT33</strong> es un estudio independiente de desarrollo experimental junto a Claude.
+            Cada título se construye de cero: diseño, programación, modelado 3D, iluminación, sonido y pruebas.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#juegos">Explorar juegos</a>
+            <a class="btn btn-ghost" href="#galeria">Ver capturas sin HUD</a>
+          </div>
+        </div>
+
+        <div class="hero-stack reveal" aria-label="Vista rápida de juegos">
+          <button class="stack-card sc-1" data-open="demiurgo" type="button">
+            <img src="assets/demiurgo_1.jpg" alt="Demiurgo" />
+            <span>Demiurgo</span>
+          </button>
+          <button class="stack-card sc-2" data-open="koroverse" type="button">
+            <img src="assets/koroverse_2.png" alt="KoroVerse" />
+            <span>KoroVerse</span>
+          </button>
+          <button class="stack-card sc-3" data-open="igorsouls" type="button">
+            <img src="assets/igorsouls_1.jpg" alt="IgorSouls" />
+            <span>IgorSouls</span>
+          </button>
+        </div>
       </div>
-      <h1 class="hero-title reveal">
-        Mundos propios.<br />
-        <span class="gradient-text">Hechos desde cero.</span>
-      </h1>
-      <p class="hero-sub reveal">
-        <strong>AT33</strong> es un estudio independiente experimental donde cada juego nace desde cero
-        junto a Claude: exploración cósmica, RPG pixel-art y acción Souls-like estilizada.
-        Explora los renders, lee el lore y descarga las versiones jugables.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#juegos">Ver proyectos</a>
-        <a class="btn btn-ghost" href="#galeria">Explorar renders</a>
-      </div>
-      <div class="hero-stats reveal">
-        <div class="stat">
-          <strong>3</strong>
-          <span>Proyectos</span>
-        </div>
-        <div class="stat">
-          <strong>2</strong>
-          <span>Jugables ahora</span>
-        </div>
-        <div class="stat">
-          <strong>100%</strong>
-          <span>Arte y código propios</span>
-        </div>
+
+      <div class="kpi-strip reveal">
+        <div class="kpi"><strong>3</strong><span>Proyectos activos</span></div>
+        <div class="kpi"><strong>2</strong><span>Releases jugables</span></div>
+        <div class="kpi"><strong>0</strong><span>Assets comprados</span></div>
+        <div class="kpi"><strong>100%</strong><span>Hecho desde cero</span></div>
       </div>
     </section>
 
     <section id="juegos" class="section">
       <div class="section-head reveal">
-        <p class="eyebrow">Catálogo</p>
-        <h2>Juegos</h2>
+        <p class="eyebrow">Catálogo oficial</p>
+        <h2>Nuestros juegos</h2>
         <p class="section-desc">
-          Haz clic en cualquier proyecto para abrir la galería de capturas en alta resolución,
-          leer el lore completo y acceder a la descarga directa para Windows.
+          Selecciona cualquier título para ver su galería completa sin interfaz, conocer el lore,
+          revisar las especificaciones técnicas y descargarlo gratis desde GitHub Releases.
         </p>
       </div>
       <div id="games-grid" class="games-grid"></div>
@@ -77,11 +93,11 @@
 
     <section id="galeria" class="section">
       <div class="section-head reveal">
-        <p class="eyebrow">Showcase</p>
-        <h2>Galería de renders y capturas</h2>
+        <p class="eyebrow">Showcase sin HUD</p>
+        <h2>Renders y capturas reales</h2>
         <p class="section-desc">
-          Capturas reales tomadas directamente dentro de Unreal Engine 5.9 y Godot 4.8.
-          Pulsa en cualquiera para abrirla a pantalla completa.
+          Imágenes capturadas directamente dentro de Unreal Engine 5.9 y Godot 4.8.
+          Haz clic en cualquiera para inspeccionarla a pantalla completa.
         </p>
       </div>
       <div class="filter-bar reveal" id="gallery-filters">
@@ -93,22 +109,21 @@
       <div id="gallery-grid" class="gallery-grid"></div>
     </section>
 
-    <section id="sobre" class="section">
+    <section id="estudio" class="section">
       <div class="about-card reveal">
         <div>
-          <p class="eyebrow">Cómo están hechos</p>
-          <h2>Desarrollo experimental con Claude</h2>
+          <p class="eyebrow">El estudio</p>
+          <h2>AT33 × Claude</h2>
           <p>
-            Cada juego nace como un experimento completo: diseño de mecánicas, programación,
-            modelado 3D en Blender, materiales, audio procedural y pruebas automáticas.
-            El objetivo es construir experiencias jugables de principio a fin, con personalidad propia
-            y sin depender de assets comprados.
+            Combinamos dirección creativa humana con flujos de trabajo asistidos por IA para diseñar,
+            programar, modelar y probar videojuegos completos de forma ágil. Todos los mundos,
+            personajes, materiales y sonidos pertenecen al estudio.
           </p>
           <p class="note-smartscreen">
-            <strong>Sobre las descargas en Windows:</strong> al ser ejecutables indie sin certificado
-            comercial de firma de código, Windows SmartScreen puede mostrar un aviso preventivo.
-            Para jugar, pulsa <em>«Más información» → «Ejecutar de todas formas»</em>.
-            Todos los archivos se suben directamente a <strong>GitHub Releases</strong> con suma SHA-256 pública.
+            <strong>Descargas seguras y transparentes:</strong> los ejecutables se distribuyen gratis
+            mediante <strong>GitHub Releases</strong> (y próximamente también en <strong>itch.io</strong>).
+            Al ser software indie sin firma comercial, Windows SmartScreen puede mostrar un aviso preventivo:
+            pulsa <em>«Más información» → «Ejecutar de todas formas»</em>.
           </p>
         </div>
         <div class="stack-grid">
@@ -124,14 +139,19 @@
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 AT33 · Estudio indie · Publicado en GitHub Pages</p>
+    <div class="footer-brand">
+      <img src="assets/at33-logo.svg" alt="AT33" width="24" height="24" />
+      <span>© 2026 <strong>AT33</strong> · Indie Game Studio</span>
+    </div>
     <div class="footer-links">
+      <a href="https://github.com/AdrianTomasDiez/Demiurgo" target="_blank" rel="noopener">Demiurgo</a>
+      <a href="https://github.com/AdrianTomasDiez/KoroVerse" target="_blank" rel="noopener">KoroVerse</a>
       <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
-      <a href="#inicio">Volver arriba ↑</a>
+      <a href="#inicio">Arriba ↑</a>
     </div>
   </footer>
 
-  <!-- Modal de detalle de juego -->
+  <!-- Modal detalle -->
   <div id="game-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-panel">

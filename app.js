@@ -2,16 +2,17 @@ const GAMES = [
   {
     id: 'demiurgo',
     title: 'Demiurgo',
+    accent: 'linear-gradient(90deg, #38bdf8, #818cf8)',
     status: 'ready',
     statusText: 'Jugable · Windows',
     engine: 'Unreal Engine 5.9',
     tagline: 'Aventura cósmica de exploración, recolección y escala planetaria.',
-    cover: 'assets/demiurgo_1.png',
+    cover: 'assets/demiurgo_1.jpg',
     images: [
-      { src: 'assets/demiurgo_1.png', cap: 'Demiurgo — Altar del Vuelo en el planeta Herrumbre' },
-      { src: 'assets/demiurgo_2.png', cap: 'Demiurgo — Cúpula hexagonal y cristales en Prisma' },
-      { src: 'assets/demiurgo_3.png', cap: 'Demiurgo — Explorando otros mundos del sistema' },
-      { src: 'assets/demiurgo_4.png', cap: 'Demiurgo — Progreso y fusión de materiales' }
+      { src: 'assets/demiurgo_1.jpg', cap: 'Demiurgo — Absorbiendo energía del núcleo planetario (sin HUD)' },
+      { src: 'assets/demiurgo_2.jpg', cap: 'Demiurgo — Altar activo y zángano en órbita (sin HUD)' },
+      { src: 'assets/demiurgo_3.jpg', cap: 'Demiurgo — Cristales y cúpula hexagonal de Prisma (sin HUD)' },
+      { src: 'assets/demiurgo_4.jpg', cap: 'Demiurgo — El Sol y los cinco planetas del sistema' }
     ],
     desc: 'Una experiencia relajada pero profunda sin castigos ni muertes: explora cinco planetas únicos, absorbe materiales con tu rayo, despliega zánganos recolectores y desbloquea fusiones hasta encender el sol.',
     features: [
@@ -25,55 +26,57 @@ const GAMES = [
       { k: 'Motor', v: 'Unreal Engine 5.9' },
       { k: 'Plataforma', v: 'Windows 10/11 (x64)' },
       { k: 'Idioma', v: 'Español' },
-      { k: 'Estado', v: 'Versión jugable' }
+      { k: 'Versión', v: 'v1.0.0 (~702 MB .zip)' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/Demiurgo/releases/latest',
-    dlNote: 'Descarga directa desde GitHub Releases (archivo .zip). En Windows: «Más información» → «Ejecutar de todas formas».'
+    dlNote: 'Descarga directa desde GitHub Releases (v1.0.0 · 702 MB). En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'koroverse',
     title: 'KoroVerse',
+    accent: 'linear-gradient(90deg, #34d399, #f59e0b)',
     status: 'ready',
     statusText: 'Jugable · Windows',
     engine: 'Godot 4.8',
-    tagline: 'RPG de aventura pixel-art con ciclo de día/noche e iluminación dinámica.',
+    tagline: 'RPG de aventura pixel-art con ciclo de día/noche, jefes e iluminación dinámica.',
     cover: 'assets/koroverse_2.png',
     images: [
       { src: 'assets/koroverse_1.png', cap: 'KoroVerse — Plaza central del castillo' },
-      { src: 'assets/koroverse_2.png', cap: 'KoroVerse — Exploración diurna, cofres y criaturas' },
-      { src: 'assets/koroverse_3.png', cap: 'KoroVerse — Iluminación nocturna con hoguera y setas' }
+      { src: 'assets/koroverse_2.png', cap: 'KoroVerse — Exploración y combate' },
+      { src: 'assets/koroverse_3.png', cap: 'KoroVerse — Iluminación nocturna y hogueras' }
     ],
     desc: 'Un mundo pixel-art creado completamente desde cero (personajes, criaturas, escenarios, tipografía, música y efectos) con Blender, Python y Godot 4.8.',
     features: [
       'Ciclo de día y noche con iluminación dinámica, hogueras y setas bioluminiscentes.',
+      '9 jefes con mecánicas y frases propias (Prismara, Señor de la Ceniza, El Director...).',
       'Sprites, escenarios, iconos y logo propios sin recursos de terceros.',
-      'Combate y equipo RPG con armas, escudos, cascos y pociones.',
-      'Ejecutable ligero (~125 MB) listo para abrir y jugar.'
+      'Ejecutable ligero (~125 MB sin comprimir / ~60 MB en .zip).'
     ],
     lore: 'Más allá de la plaza del castillo, los senderos del valle cambian cuando cae la noche. Entre hogueras encendidas, setas que brillan en la oscuridad y cofres olvidados, un joven aventurero recorre un mundo lleno de pequeños pueblos, magos y misterios.',
     specs: [
       { k: 'Motor', v: 'Godot 4.8' },
       { k: 'Herramientas', v: 'Blender 5.2 + Python' },
-      { k: 'Tamaño aprox.', v: '~125 MB' },
-      { k: 'Estado', v: 'Exportado (Windows)' }
+      { k: 'Idioma', v: 'Español' },
+      { k: 'Versión', v: 'v1.0.0 (~60 MB .zip)' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/KoroVerse/releases/latest',
-    dlNote: 'Descarga directa desde GitHub Releases (~60 MB .zip). En Windows: «Más información» → «Ejecutar de todas formas».'
+    dlNote: 'Descarga directa desde GitHub Releases (v1.0.0 · 60 MB). En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'igorsouls',
     title: 'IgorSouls (título provisional)',
+    accent: 'linear-gradient(90deg, #a78bfa, #f472b6)',
     status: 'dev',
     statusText: 'En desarrollo · Rediseño visual',
     engine: 'Unreal Engine 5.9',
     tagline: 'Acción Souls-like dentro de mundos de juguetes con un giro más adulto.',
     cover: 'assets/igorsouls_1.jpg',
     images: [
-      { src: 'assets/igorsouls_1.jpg', cap: 'IgorSouls — Puerta del castillo de Villa Caramelo (render 4K)' },
-      { src: 'assets/igorsouls_2.jpg', cap: 'IgorSouls — Enfrentamiento contra Doña Magdalena (render 4K)' },
-      { src: 'assets/igorsouls_3.jpg', cap: 'IgorSouls — Escuadrón de armaduras y enemigos (render 4K)' }
+      { src: 'assets/igorsouls_1.jpg', cap: 'IgorSouls — Puerta del castillo de Villa Caramelo (render 4K sin HUD)' },
+      { src: 'assets/igorsouls_2.jpg', cap: 'IgorSouls — Enfrentamiento contra Doña Magdalena (render 4K sin HUD)' },
+      { src: 'assets/igorsouls_3.jpg', cap: 'IgorSouls — Escuadrón de armaduras y enemigos (render 4K sin HUD)' }
     ],
-    desc: 'Combate exigente tipo Dark Souls (esquiva, parry, postura, memoria de botones y jefes por fases) ambientado en un universo de juguetes. Actualmente en rediseño visual hacia un tono más adulto (inspirado en It Takes Two y Ratchet & Clank).',
+    desc: 'Combate exigente tipo Dark Souls (esquiva, parry, postura, memoria de botones y jefes por fases) ambientado en un universo de juguetes. En rediseño visual hacia un tono más adulto (inspirado en It Takes Two y Ratchet & Clank).',
     features: [
       'Un solo sistema de combate en C++ dirigido por datos (115 movimientos).',
       '4 zonas jugables: El Desván, Villa Caramelo, Barrio de Juguete y Feria de Medianoche.',
@@ -88,14 +91,14 @@ const GAMES = [
       { k: 'Nota', v: 'En rediseño estético' }
     ],
     downloadUrl: '#',
-    dlNote: 'Próximamente: se publicará cuando termine el rediseño visual y el pulido de combate.'
+    dlNote: 'Próximamente: se publicará al completar el rediseño visual y el pulido de combate.'
   }
 ];
 
 // Render tarjetas de juegos
 const gamesGrid = document.getElementById('games-grid');
 gamesGrid.innerHTML = GAMES.map(g => `
-  <article class="game-card reveal" data-game="${g.id}">
+  <article class="game-card reveal" data-game="${g.id}" style="--card-accent: ${g.accent}">
     <div class="card-cover">
       <div class="card-badges">
         <span class="status-pill ${g.status}">${g.statusText}</span>
@@ -107,7 +110,7 @@ gamesGrid.innerHTML = GAMES.map(g => `
       <h3>${g.title}</h3>
       <p>${g.tagline}</p>
       <div class="card-foot">
-        <span>Ver renders, lore y descarga</span>
+        <span>Ver galería, lore y descarga</span>
         <span>→</span>
       </div>
     </div>
@@ -187,7 +190,6 @@ function openGameModal(id) {
   dl.textContent = currentGame.downloadUrl === '#' ? 'Próximamente' : 'Descargar para Windows';
   document.getElementById('modal-dl-note').textContent = currentGame.dlNote;
 
-  // Reset tab
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'resumen'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-resumen'));
 
@@ -204,7 +206,6 @@ function closeGameModal() {
 
 document.querySelectorAll('.game-card').forEach(card => {
   card.addEventListener('click', () => openGameModal(card.dataset.game));
-  // Subtle hover tilt
   card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
@@ -212,6 +213,10 @@ document.querySelectorAll('.game-card').forEach(card => {
     card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
   });
   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+document.querySelectorAll('.stack-card').forEach(card => {
+  card.addEventListener('click', () => openGameModal(card.dataset.open));
 });
 
 modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeGameModal));
@@ -275,22 +280,16 @@ const ctx = canvas.getContext('2d');
 let w, h, particles = [];
 const mouse = { x: -1000, y: -1000 };
 
-function resize() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
-}
+function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
 window.addEventListener('resize', resize);
 window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 resize();
 
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < 70; i++) {
   particles.push({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: (Math.random() - 0.5) * 0.25,
-    r: Math.random() * 1.8 + 0.6,
-    a: Math.random() * 0.45 + 0.15
+    x: Math.random() * w, y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+    r: Math.random() * 1.7 + 0.5, a: Math.random() * 0.42 + 0.12
   });
 }
 
@@ -302,10 +301,10 @@ function tick() {
     if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
     const dx = p.x - mouse.x, dy = p.y - mouse.y;
     const d = Math.hypot(dx, dy);
-    if (d < 130) { p.x += (dx / d) * 0.6; p.y += (dy / d) * 0.6; }
+    if (d < 130) { p.x += (dx / d) * 0.55; p.y += (dy / d) * 0.55; }
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(196, 181, 253, ${p.a})`;
+    ctx.fillStyle = `rgba(186, 230, 253, ${p.a})`;
     ctx.fill();
   }
   requestAnimationFrame(tick);

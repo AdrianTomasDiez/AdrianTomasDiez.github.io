@@ -13,7 +13,7 @@ Carpeta del portfolio: `C:\Proyectos IA\portfolio-juegos`
 
 ### 1. Planificación y marca
 - [x] Crear este archivo de seguimiento (`PLAN_AT33.md`).
-- [x] Rebrandear `index.html` a **AT33** (falta opcionalmente dar un acabado visual aún más de estudio/empresa en `styles.css` + logo SVG propio).
+- [x] Rebrandear la web a **AT33** con logo SVG propio (`assets/at33-logo.svg`), diseño de estudio profesional, hero con tarjetas flotantes y barra de KPIs.
 
 ### 2. Limpieza de repositorios antiguos en GitHub
 - [x] `Project-Atlas` → ya estaba `PRIVATE`.
@@ -22,22 +22,14 @@ Carpeta del portfolio: `C:\Proyectos IA\portfolio-juegos`
 - [x] `Impostor-Escape` → ya estaba `PRIVATE` (posible referencia a «In»).
 - [ ] **Pendiente de confirmar con el usuario** antes de tocar: siguen `PUBLIC` `gipsy365-motor`, `SinMarca` y `BLOPS-pocket` (no se tocaron para no ocultar nada no pedido).
 
-> **Estado exacto donde se detuvo esta sesión:**  
-> Rebranding base a **AT33** hecho en `index.html` y repos antiguos pedidos ya puestos en `PRIVATE`.  
-> **Siguiente paso para el próximo agente:** generar los **renders épicos sin HUD** de **Demiurgo** (gigante junto al sol, absorbiendo materiales, zángano) y **KoroVerse** (boss / castillo), sustituir las capturas en `assets/`, elevar el diseño de estudio **AT33**, crear los repos `Demiurgo`, `KoroVerse` y `AdrianTomasDiez.github.io`, subir los `.zip` a **GitHub Releases** y enlazarlos en `app.js`.
+> **Estado actual (2026-12-25):**  
+> Web de **AT33** rediseñada con logo SVG, capturas **sin HUD** de **Demiurgo** (4), **KoroVerse** (3) e **IgorSouls** (3), repositorios y Releases `v1.0.0` publicados y enlazados.
 
 ### 3. Renders nuevos **sin HUD** (estilo marketing / Steam / itch.io)
-- [ ] **Demiurgo** (`C:\Proyectos IA\Unreal Game\Demiurgo`):
-  - Escena épica con el jugador a **escala gigante junto al sol**.
-  - Escena **absorbiendo materiales** con el rayo.
-  - Escena con un **zángano** pequeño en primer plano / contexto planetario.
-  - **Sin HUD**, resolución alta (1080p/4K), iluminación cinematográfica.
-- [ ] **KoroVerse** (`C:\Proyectos IA\KoroVerse`):
-  - Escena épica frente a un **boss** o en la **plaza/puerta del castillo**.
-  - **Sin HUD**, iluminación dramática (día/noche).
-- [~] **IgorSouls** (`C:\Proyectos IA\IgorSouls`):
-  - Ya existen 3 renders en 4K **sin HUD** (`steam_01_castillo_4k.png`, `steam_02_jefa_magdalena_4k.png`, `steam_03_escuadron_4k.png`).
-  - Regenerar cuando avance el rediseño visual (*It Takes Two* + *Ratchet & Clank* + luz/tono de *Psychonauts 2*).
+- [x] **Demiurgo:** 4 capturas **sin HUD** (`assets/demiurgo_1..4.jpg`: absorbiendo energía del núcleo, altar activo y zángano, cúpula de Prisma, el Sol y los 5 planetas).
+- [x] **KoroVerse:** 3 capturas **sin HUD** (`assets/koroverse_1..3.png`: plaza del castillo, exploración diurna y escena nocturna sin barra inferior, escaladas con `NEAREST` a 1280×720).
+- [~] **IgorSouls:** 3 renders 4K **sin HUD** (`igorsouls_1..3.jpg`). Regenerar tras aplicar el rediseño visual (*It Takes Two* + *Ratchet & Clank* + luz/tono de *Psychonauts 2*).
+- [ ] (Opcional) Captura en vivo de un **boss de KoroVerse** (`foto.gd` se canceló porque dejaba ventana azul colgada).
 
 ### 4. Subir web, repositorios y Releases a GitHub
 - [x] Crear repositorio `AdrianTomasDiez/AdrianTomasDiez.github.io` y subir el portfolio con GitHub Pages activo (HTTPS: `https://adriantomasdiez.github.io/`).
