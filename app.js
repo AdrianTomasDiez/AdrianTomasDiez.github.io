@@ -29,7 +29,8 @@ const GAMES = [
       { k: 'Versión', v: 'v1.0.0 (~702 MB .zip)' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/Demiurgo/releases/latest',
-    dlNote: 'Descarga directa desde GitHub Releases (v1.0.0 · 702 MB). En Windows: «Más información» → «Ejecutar de todas formas».'
+    itchUrl: 'https://adriantomasdiez.itch.io/demiurgo',
+    dlNote: 'Descarga gratis desde GitHub Releases (v1.0.0 · 702 MB) o itch.io. En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'koroverse',
@@ -60,7 +61,8 @@ const GAMES = [
       { k: 'Versión', v: 'v1.0.0 (~60 MB .zip)' }
     ],
     downloadUrl: 'https://github.com/AdrianTomasDiez/KoroVerse/releases/latest',
-    dlNote: 'Descarga directa desde GitHub Releases (v1.0.0 · 60 MB). En Windows: «Más información» → «Ejecutar de todas formas».'
+    itchUrl: 'https://adriantomasdiez.itch.io/koroverse',
+    dlNote: 'Descarga gratis desde GitHub Releases (v1.0.0 · 60 MB) o itch.io. En Windows: «Más información» → «Ejecutar de todas formas».'
   },
   {
     id: 'igorsouls',
@@ -188,6 +190,11 @@ function openGameModal(id) {
   dl.href = currentGame.downloadUrl;
   dl.classList.toggle('disabled', currentGame.downloadUrl === '#');
   dl.textContent = currentGame.downloadUrl === '#' ? 'Próximamente' : 'Descargar para Windows';
+  const itch = document.getElementById('modal-itch');
+  if (itch) {
+    if (currentGame.itchUrl) { itch.href = currentGame.itchUrl; itch.style.display = 'inline-flex'; }
+    else { itch.style.display = 'none'; }
+  }
   document.getElementById('modal-dl-note').textContent = currentGame.dlNote;
 
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'resumen'));
