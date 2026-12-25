@@ -3,206 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AT33 — Estudio Independiente de Videojuegos</title>
-  <meta name="description" content="AT33 es un estudio indie experimental que desarrolla mundos propios con Unreal Engine 5.9, Godot 4.8, Blender 5.2 y Claude. Descarga Demiurgo y KoroVerse." />
+  <title>AT33 — Independent Game Studio</title>
+  <meta name="description" content="AT33. Estudio independiente de videojuegos. Demiurgo, KoroVerse e IgorSouls." />
   <link rel="icon" type="image/svg+xml" href="assets/at33-logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <div class="ambient ambient-a" aria-hidden="true"></div>
-  <div class="ambient ambient-b" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="#inicio">
-      <img src="assets/at33-logo.svg" alt="AT33" class="brand-logo" />
-      <div class="brand-text">
-        <strong>AT33</strong>
-        <span>Indie Game Studio</span>
-      </div>
+  <header class="topbar" id="topbar">
+    <a class="wordmark" href="#inicio">
+      AT33<span class="wm-dot">.</span>
     </a>
     <nav class="nav">
-      <a href="#juegos">Catálogo</a>
-      <a href="#galeria">Galería</a>
+      <a href="#catalogo">Juegos</a>
+      <a href="#galeria">Archivo</a>
       <a href="#estudio">Estudio</a>
-      <a class="nav-cta" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
+      <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
   <main>
+    <!-- FULL-BLEED CINEMATIC HERO -->
     <section id="inicio" class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badge reveal">
-            <span class="pulse"></span>
-            AT33 · 2 juegos descargables gratis para Windows
-          </div>
-          <h1 class="hero-title reveal">
-            Creamos mundos<br />
-            <span class="gradient-text">con identidad propia.</span>
-          </h1>
-          <p class="hero-sub reveal">
-            <strong>AT33</strong> es un estudio independiente de desarrollo experimental junto a Claude.
-            Cada título se construye de cero: diseño, programación, modelado 3D, iluminación, sonido y pruebas.
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <p class="eyebrow" id="hero-meta">01 / EN EXCLUSIVA — WINDOWS</p>
+          <h1 class="hero-title" id="hero-title">DEMIURGO</h1>
+          <p class="hero-sub" id="hero-sub">
+            Exploración cósmica y escala planetaria. Cinco mundos por reconstruir hasta encender el sol.
           </p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#juegos">Explorar juegos</a>
-            <a class="btn btn-ghost" href="#galeria">Ver capturas sin HUD</a>
+          <div class="hero-actions">
+            <a class="btn btn-solid" id="hero-primary" href="#demiurgo">Ver ficha</a>
+            <a class="btn btn-line" id="hero-secondary" href="https://github.com/AdrianTomasDiez/Demiurgo/releases/latest" target="_blank" rel="noopener">Descargar v1.0.0</a>
           </div>
         </div>
-
-        <div class="hero-stack reveal" aria-label="Vista rápida de juegos">
-          <button class="stack-card sc-1" data-open="demiurgo" type="button">
-            <img src="assets/demiurgo_1.jpg" alt="Demiurgo" />
-            <span>Demiurgo</span>
-          </button>
-          <button class="stack-card sc-2" data-open="koroverse" type="button">
-            <img src="assets/koroverse_2.png" alt="KoroVerse" />
-            <span>KoroVerse</span>
-          </button>
-          <button class="stack-card sc-3" data-open="igorsouls" type="button">
-            <img src="assets/igorsouls_1.jpg" alt="IgorSouls" />
-            <span>IgorSouls</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="kpi-strip reveal">
-        <div class="kpi"><strong>3</strong><span>Proyectos activos</span></div>
-        <div class="kpi"><strong>2</strong><span>Releases jugables</span></div>
-        <div class="kpi"><strong>0</strong><span>Assets comprados</span></div>
-        <div class="kpi"><strong>100%</strong><span>Hecho desde cero</span></div>
+        <div class="hero-pager" id="hero-pager" aria-label="Cambiar juego destacado"></div>
       </div>
     </section>
 
-    <section id="juegos" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Catálogo oficial</p>
-        <h2>Nuestros juegos</h2>
-        <p class="section-desc">
-          Selecciona cualquier título para ver su galería completa sin interfaz, conocer el lore,
-          revisar las especificaciones técnicas y descargarlo gratis desde GitHub Releases.
-        </p>
-      </div>
-      <div id="games-grid" class="games-grid"></div>
+    <!-- STUDIO STATEMENT STRIP -->
+    <section class="statement">
+      <p class="eyebrow">Estudio Independiente</p>
+      <p class="statement-text">
+        Desarrollamos videojuegos completos desde cero — diseño, código, modelado, audio e iluminación —
+        combinando dirección creativa humana y flujos de trabajo experimentales con Claude.
+      </p>
     </section>
 
-    <section id="galeria" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Showcase sin HUD</p>
-        <h2>Renders y capturas reales</h2>
-        <p class="section-desc">
-          Imágenes capturadas directamente dentro de Unreal Engine 5.9 y Godot 4.8.
-          Haz clic en cualquiera para inspeccionarla a pantalla completa.
-        </p>
-      </div>
-      <div class="filter-bar reveal" id="gallery-filters">
-        <button class="chip active" data-filter="all">Todos</button>
-        <button class="chip" data-filter="demiurgo">Demiurgo</button>
-        <button class="chip" data-filter="koroverse">KoroVerse</button>
-        <button class="chip" data-filter="igorsouls">IgorSouls</button>
-      </div>
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
+    <!-- EDITORIAL GAME SHOWCASE BANDS -->
+    <section id="catalogo" class="catalogo"></section>
 
-    <section id="estudio" class="section">
-      <div class="about-card reveal">
+    <!-- CONTACT SHEET GALLERY -->
+    <section id="galeria" class="gallery-section">
+      <div class="section-bar">
         <div>
-          <p class="eyebrow">El estudio</p>
-          <h2>AT33 × Claude</h2>
+          <p class="eyebrow">Archivo visual</p>
+          <h2>Capturas</h2>
+        </div>
+        <div class="filters" id="gallery-filters">
+          <button class="filter active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="demiurgo">Demiurgo</button>
+          <button class="filter" data-filter="koroverse">KoroVerse</button>
+          <button class="filter" data-filter="igorsouls">IgorSouls</button>
+        </div>
+      </div>
+      <div class="contact-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- STUDIO / MANIFESTO -->
+    <section id="estudio" class="studio-section">
+      <div class="studio-grid">
+        <div>
+          <p class="eyebrow">Sobre AT33</p>
+          <h2>Un estudio pequeño.<br />Mundos completos.</h2>
+        </div>
+        <div class="studio-copy">
           <p>
-            Combinamos dirección creativa humana con flujos de trabajo asistidos por IA para diseñar,
-            programar, modelar y probar videojuegos completos de forma ágil. Todos los mundos,
-            personajes, materiales y sonidos pertenecen al estudio.
+            Cada proyecto publicado bajo <strong>AT33</strong> nace como una obra completa y jugable,
+            sin depender de tiendas de assets ni plantillas genéricas. Trabajamos con Unreal Engine 5.9,
+            Godot 4.8, Blender 5.2, C++ y Python.
           </p>
-          <p class="note-smartscreen">
-            <strong>Descargas seguras y transparentes:</strong> los ejecutables se distribuyen gratis
-            mediante <strong>GitHub Releases</strong> (y próximamente también en <strong>itch.io</strong>).
-            Al ser software indie sin firma comercial, Windows SmartScreen puede mostrar un aviso preventivo:
+          <p class="smartscreen-note">
+            Todas las descargas son gratuitas a través de <strong>GitHub Releases</strong> e <strong>itch.io</strong>.
+            Si Windows SmartScreen muestra un aviso preventivo por tratarse de un ejecutable indie sin firma comercial,
             pulsa <em>«Más información» → «Ejecutar de todas formas»</em>.
           </p>
-        </div>
-        <div class="stack-grid">
-          <div class="stack-pill">Unreal Engine 5.9</div>
-          <div class="stack-pill">Godot 4.8</div>
-          <div class="stack-pill">Blender 5.2</div>
-          <div class="stack-pill">C++</div>
-          <div class="stack-pill">Python</div>
-          <div class="stack-pill">Claude</div>
+          <div class="studio-links">
+            <a href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">Perfil itch.io ↗</a>
+            <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">Perfil GitHub ↗</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <img src="assets/at33-logo.svg" alt="AT33" width="24" height="24" />
-      <span>© 2026 <strong>AT33</strong> · Indie Game Studio</span>
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/AdrianTomasDiez/Demiurgo" target="_blank" rel="noopener">Demiurgo</a>
-      <a href="https://github.com/AdrianTomasDiez/KoroVerse" target="_blank" rel="noopener">KoroVerse</a>
-      <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
-      <a href="#inicio">Arriba ↑</a>
-    </div>
+  <footer class="footer">
+    <span>AT33<span class="wm-dot">.</span> — © 2026</span>
+    <span>Unreal Engine 5.9 · Godot 4.8 · Blender 5.2</span>
+    <a href="#inicio">Volver arriba ↑</a>
   </footer>
 
-  <!-- Modal detalle -->
-  <div id="game-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <!-- MODAL LORE / FICHA TÉCNICA -->
+  <div id="lore-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close></div>
-    <div class="modal-panel">
+    <div class="modal-box">
       <button class="modal-close" data-close aria-label="Cerrar">×</button>
-      <div class="modal-media">
-        <img id="modal-img" src="" alt="" />
-        <button class="carousel-btn prev" id="modal-prev" aria-label="Anterior">‹</button>
-        <button class="carousel-btn next" id="modal-next" aria-label="Siguiente">›</button>
-        <div id="modal-thumbs" class="modal-thumbs"></div>
-      </div>
-      <div class="modal-body">
-        <div class="modal-meta">
-          <span id="modal-status" class="status-pill"></span>
-          <span id="modal-engine" class="engine-pill"></span>
+      <p class="eyebrow" id="lm-eyebrow"></p>
+      <h3 id="lm-title"></h3>
+      <div class="lm-cols">
+        <div>
+          <p class="lm-label">Sinopsis</p>
+          <p id="lm-desc"></p>
+          <p class="lm-label">Lore</p>
+          <p id="lm-lore"></p>
         </div>
-        <h3 id="modal-title"></h3>
-        <p id="modal-tagline" class="modal-tagline"></p>
-
-        <div class="tabs">
-          <button class="tab active" data-tab="resumen">Resumen</button>
-          <button class="tab" data-tab="lore">Lore</button>
-          <button class="tab" data-tab="tecnico">Técnico</button>
-        </div>
-
-        <div id="tab-resumen" class="tab-panel active">
-          <p id="modal-desc"></p>
-          <ul id="modal-features" class="feature-list"></ul>
-        </div>
-        <div id="tab-lore" class="tab-panel">
-          <p id="modal-lore"></p>
-        </div>
-        <div id="tab-tecnico" class="tab-panel">
-          <div id="modal-specs" class="specs-grid"></div>
-        </div>
-
-        <div class="modal-actions">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a id="modal-download" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="flex:1;">Descargar para Windows</a>
-            <a id="modal-itch" class="btn btn-ghost" href="#" target="_blank" rel="noopener" style="display:none;">Ver en itch.io ↗</a>
-          </div>
-          <span id="modal-dl-note" class="dl-note"></span>
+        <div>
+          <p class="lm-label">Características</p>
+          <ul id="lm-features"></ul>
+          <p class="lm-label">Ficha técnica</p>
+          <dl id="lm-specs"></dl>
         </div>
       </div>
+      <div class="lm-actions" id="lm-actions"></div>
     </div>
   </div>
 
-  <!-- Lightbox pantalla completa -->
+  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button class="modal-close" id="lightbox-close" aria-label="Cerrar">×</button>
-    <img id="lightbox-img" src="" alt="" />
-    <p id="lightbox-caption"></p>
+    <button class="modal-close" id="lb-close" aria-label="Cerrar">×</button>
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-cap"></p>
   </div>
 
   <script src="app.js"></script>
