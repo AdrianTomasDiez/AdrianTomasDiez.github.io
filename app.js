@@ -27,10 +27,9 @@ const GAMES = [
     downloadUrl: 'https://github.com/AdrianTomasDiez/Demiurgo/releases/latest',
     itchUrl: 'https://adriantomasdiez.itch.io/demiurgo',
     images: [
-      { src: 'assets/demiurgo_1.jpg', cap: 'Demiurgo — Absorción de energía en el núcleo planetario' },
-      { src: 'assets/demiurgo_2.jpg', cap: 'Demiurgo — Altar activo y zángano en órbita' },
-      { src: 'assets/demiurgo_3.jpg', cap: 'Demiurgo — Cúpula hexagonal y cristales de Prisma' },
-      { src: 'assets/demiurgo_4.jpg', cap: 'Demiurgo — El Sol y los cinco planetas' }
+      { src: 'assets/demiurgo_1.jpg', cap: 'Demiurgo — El gigante cósmico junto al Sol y los cinco planetas' },
+      { src: 'assets/demiurgo_2.jpg', cap: 'Demiurgo — Absorbiendo energía del núcleo planetario con los zánganos' },
+      { src: 'assets/demiurgo_3.jpg', cap: 'Demiurgo — El altar de anillo y el zángano en Prisma' }
     ]
   },
   {
@@ -42,7 +41,7 @@ const GAMES = [
     engine: 'Godot 4.8',
     year: '2026',
     version: 'v1.0.0 · 60 MB',
-    heroImg: 'assets/koroverse_3.png',
+    heroImg: 'assets/koroverse_1.jpg',
     tagline: 'RPG de aventura pixel-art con ciclo de día y noche, nueve jefes e iluminación dinámica.',
     desc: 'Un mundo pixel-art creado desde cero —personajes, criaturas, escenarios, tipografía, música y efectos— con Blender, Python y Godot 4.8. Descarga ligera lista para abrir y jugar.',
     lore: 'Más allá de la plaza del castillo, los senderos del valle cambian cuando cae la noche. Entre hogueras encendidas, setas que brillan en la oscuridad y cofres olvidados, un joven aventurero recorre un mundo lleno de pequeños pueblos, magos y misterios.',
@@ -61,9 +60,9 @@ const GAMES = [
     downloadUrl: 'https://github.com/AdrianTomasDiez/KoroVerse/releases/latest',
     itchUrl: 'https://adriantomasdiez.itch.io/koroverse',
     images: [
-      { src: 'assets/koroverse_1.png', cap: 'KoroVerse — Plaza central del castillo' },
-      { src: 'assets/koroverse_2.png', cap: 'KoroVerse — Exploración diurna' },
-      { src: 'assets/koroverse_3.png', cap: 'KoroVerse — Iluminación nocturna' }
+      { src: 'assets/koroverse_1.jpg', cap: 'KoroVerse — Batalla contra Prismara, la dragona de cristal' },
+      { src: 'assets/koroverse_2.jpg', cap: 'KoroVerse — Plaza del castillo al anochecer' },
+      { src: 'assets/koroverse_3.jpg', cap: 'KoroVerse — Hoguera y bosque bioluminiscente de noche' }
     ]
   },
   {
