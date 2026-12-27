@@ -13,42 +13,69 @@ puertas.forEach(p => {
   $('.canto', p).addEventListener('click', () => { abre(p); $('.boton', p).focus({ preventScroll: true }); });
 });
 
-// Demiurgo
+// Demiurgo: al mantener pulsado, los planetas alimentan el sol hasta que la corteza salta
 {
-  const sec = $('.demiurgo'), sis = $('.sistema'), sol = $('.sol'), pista = $('.pista', sis), cv = $('canvas', sis), c = cv.getContext('2d');
-  const colores = { herrumbre: '#ff8a3d', cuprea: '#3fe0c8', tizon: '#4f7bff', aurea: '#ffd23d', prisma: '#e08bff' };
-  const planetas = Object.entries(colores).map(([id, color], i) => {
-    const im = new Image(); im.src = `assets/demiurgo/p_${id}.webp`; im.alt = ''; $('.planetas').append(im);
-    return { im, color, a: i * 1.257 + .5, r: [.6, .78, .7, .92, .84][i], v: [.16, .1, .13, .07, .085][i], x: 0, y: 0 };
-  });
-  let W, H, carga = 0, pulsa = false, lleno = false, motas = [], estrellas = [], ant = 0, va = false;
+  const sec = $('.demiurgo'), sis = $('.sistema'), sol = $('.sol'), pista = $('.pista', sis), cv = $('.rios', sis), c = cv.getContext('2d'), pintaSol = creaSol($('.astros', sis));
+  if (!pintaSol) sis.classList.add('sin-gl');
+  const colores = { herrumbre: '255,138,61', cuprea: '63,224,200', tizon: '95,135,255', aurea: '255,210,61', prisma: '224,139,255' };
+  const planetas = Object.entries(colores).map(([id, color], i) => { const im = new Image(); im.src = `assets/demiurgo/p_${id}.webp`; return { im, color, a: i * 1.257 + .5, r: [.62, .8, .7, .94, .86][i], v: [.13, .085, .11, .06, .072][i], tira: 0, x: 0, y: 0 }; });
+  let W, H, k, radio, tam, carga = 0, fuego = 0, boom = -1, pulsa = false, lleno = false, trozos = [], chispas = [], ant = 0, reloj = 40, va = false, calidad = 1, lento = 0;
   const mide = () => {
-    const k = Math.min(devicePixelRatio, 2); W = sis.clientWidth; H = sis.clientHeight; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0);
-    estrellas = Array.from({ length: 170 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.5 + .3]);
+    k = Math.min(devicePixelRatio, 1.5); W = sis.clientWidth; H = sis.clientHeight; radio = Math.min(H * .19, W * .28); tam = Math.max(26, Math.min(58, W * .038));
+    cv.width = W * k; cv.height = H * k; sol.style.width = radio * 2 + 'px';
+  };
+  const enciende = () => {
+    lleno = true; pulsa = false; boom = 0; pista.textContent = 'Sol encendido. En el juego cuesta un poco más.';
+    for (let i = 0; i < 46; i++) { const a = Math.random() * 6.28, v = radio * (1.6 + Math.random() * 5); trozos.push({ a, d: radio * (.7 + Math.random() * .3), v, g: Math.random() * 6, w: azar(9) - 4, t: radio * (.03 + Math.random() ** 2 * .2), vida: 1.6 + Math.random(), p: Array.from({ length: 7 }, (_, j) => [j * .9 + Math.random() * .6, .4 + Math.random() * .6]) }); }
+    for (let i = 0; i < 150; i++) { const a = Math.random() * 6.28, v = radio * (1.5 + Math.random() * 8); chispas.push({ x: Math.cos(a) * radio, y: Math.sin(a) * radio, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: .7 + Math.random() * 1.3 }); }
+  };
+  // Un río de luz: sale ancho del planeta, se curva y entra en el sol
+  const rio = p => {
+    const d = Math.hypot(p.x, p.y) || 1, nx = -p.y / d, ny = p.x / d, fx = p.x / d * radio * .86, fy = p.y / d * radio * .86, cx = (p.x + fx) / 2 + nx * d * .3, cy = (p.y + fy) / 2 + ny * d * .3, N = 26, corta = Math.min(1, p.tira * 1.25);
+    const en = t => [(1 - t) ** 2 * p.x + 2 * t * (1 - t) * cx + t * t * fx, (1 - t) ** 2 * p.y + 2 * t * (1 - t) * cy + t * t * fy];
+    const g = c.createLinearGradient(p.x, p.y, fx, fy), ini = Math.min(.4, tam * p.tam * .8 / d), punta = u => Math.min(1, u * 7) * Math.min(1, (1 - u) * 4) ** .7;
+    g.addColorStop(0, `rgba(${p.color},.9)`); g.addColorStop(.6, `rgba(${p.color},.75)`); g.addColorStop(1, 'rgba(255,200,120,.9)');
+    for (const [ancho, op] of [[1.5, .05], [1.15, .07], [.85, .10], [.6, .14], [.38, .28], [.22, .5], [.09, .95]]) {
+      const lado = [[], []];
+      for (let i = 0; i <= N; i++) { const u = i / N, t = ini + (corta - ini) * u, [x, y] = en(t), [x2, y2] = en(t + .01), l = Math.hypot(x2 - x, y2 - y) || 1, w = tam * p.tam * ancho * (.95 - .5 * u + .13 * Math.sin(t * 13 - reloj * 9 + p.r * 20)) * p.tira * punta(u); lado[0].push([x - (y2 - y) / l * w, y + (x2 - x) / l * w]); lado[1].unshift([x + (y2 - y) / l * w, y - (x2 - x) / l * w]); }
+      c.beginPath(); [...lado[0], ...lado[1]].forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.globalAlpha = op * p.tira; c.fillStyle = ancho < .1 ? '#fff6e0' : g; c.fill();
+    }
+    if (corta === 1) { const q = c.createRadialGradient(fx, fy, 0, fx, fy, tam * 1.3); q.addColorStop(0, `rgba(255,235,200,${.8 * p.tira})`); q.addColorStop(.35, `rgba(${p.color},${.35 * p.tira})`); q.addColorStop(1, `rgba(${p.color},0)`); c.globalAlpha = 1; c.fillStyle = q; c.beginPath(); c.arc(fx, fy, tam * 1.3, 0, 7); c.fill(); }
+    c.fillStyle = '#fff'; for (let i = 0; i < 14; i++) { const t = (i / 14 + reloj * .55) % 1; if (t > corta) continue; const [x, y] = en(t), s = Math.sin(i * 7.3) * tam * p.tam * .6 * (1 - t * .6); c.globalAlpha = p.tira * .9; c.beginPath(); c.arc(x + nx * s, y + ny * s, 1.1 + (i % 3) * .6, 0, 7); c.fill(); }
+  };
+  const planeta = p => {
+    const s = tam * p.tam, tiembla = p.tira * 2.2; c.globalAlpha = 1; c.drawImage(p.im, p.x - s + (Math.random() - .5) * tiembla, p.y - s + (Math.random() - .5) * tiembla, s * 2, s * 2);
+    const d = Math.hypot(p.x, p.y) || 1, g = c.createLinearGradient(p.x - p.x / d * s, p.y - p.y / d * s, p.x + p.x / d * s, p.y + p.y / d * s);   // la cara que no mira al sol, en sombra
+    g.addColorStop(.35, 'rgba(6,5,24,0)'); g.addColorStop(1, 'rgba(6,5,24,.82)'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, s * .97, 0, 7); c.fill();
   };
   const pinta = t => {
-    const dt = Math.min((t - ant) / 1000, .05); ant = t;
-    if (!lleno) carga = Math.max(0, Math.min(1, carga + (pulsa ? dt / 2.6 : -dt / 5)));
-    if (carga === 1 && !lleno) {
-      lleno = true; pulsa = false; pista.textContent = 'Sol encendido. En el juego cuesta un poco más.';
-      for (let i = 0; i < 160; i++) { const a = Math.random() * 6.28, v = 200 + Math.random() * 700; motas.push({ x: W / 2, y: H * .42, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1.4, color: '#ffd98a', libre: true }); }
-    }
-    sec.style.setProperty('--v', carga.toFixed(3));
-    c.clearRect(0, 0, W, H); c.fillStyle = '#fff'; for (const [x, y, r] of estrellas) c.globalAlpha = .25 + r * .3, c.fillRect(x, y, r, r);
-    for (const p of planetas) {
-      p.a += dt * p.v * (1 + carga * 5) * (quieto ? 0 : 1);
-      p.x = Math.cos(p.a) * W * .5 * p.r; p.y = Math.sin(p.a) * H * .4 * p.r;
-      p.im.style.transform = `translate(${p.x}px,${p.y}px) scale(${.82 + Math.sin(p.a) * .22})`;
-      if (pulsa) for (let i = 0; i < 2; i++) motas.push({ x: W / 2 + p.x + azar(40) - 20, y: H * .42 + p.y + azar(40) - 20, vx: azar(240) - 120, vy: azar(240) - 120, vida: 1.6, color: p.color });
-    }
-    motas = motas.filter(m => (m.vida -= dt) > 0 && (m.libre || Math.hypot(m.x - W / 2, m.y - H * .42) > 46));
-    for (const m of motas) {
-      if (!m.libre) { const dx = W / 2 - m.x, dy = H * .42 - m.y, d = Math.hypot(dx, dy) || 1; m.vx += dx / d * 1500 * dt; m.vy += dy / d * 1500 * dt; }
-      c.globalAlpha = Math.min(1, m.vida); c.strokeStyle = m.color; c.lineWidth = 2.4; c.beginPath(); c.moveTo(m.x, m.y); m.x += m.vx * dt; m.y += m.vy * dt; c.lineTo(m.x - m.vx * .02, m.y - m.vy * .02); c.stroke();
-    }
-    c.globalAlpha = 1; if (va) requestAnimationFrame(pinta);
+    const dt = Math.min((t - ant) / 1000, .05); ant = t; if (!quieto) reloj += dt;
+    lento = lento * .95 + dt * .05; if (lento > .024 && calidad > .4) { calidad *= .75; lento = .012; }   // si el equipo va justo, baja la resolución del sol
+    if (!lleno) carga = Math.max(0, Math.min(1, carga + (pulsa ? dt / 2.8 : -dt / 4)));
+    if (carga === 1 && !lleno) enciende();
+    if (boom >= 0) boom += dt;
+    fuego = lleno ? Math.min(1, fuego + dt / 1.5) : Math.max(0, fuego - dt * 2);
+    sec.style.setProperty('--v', (lleno ? .6 + fuego * .4 : carga * .6).toFixed(3));
+    const tiembla = quieto ? 0 : lleno ? Math.max(0, .5 - boom) * 26 : carga ** 2 * 5; sis.style.transform = tiembla > .1 ? `translate(${(Math.random() - .5) * tiembla}px,${(Math.random() - .5) * tiembla}px)` : '';
+    if (pintaSol) pintaSol(W, H, k * calidad, radio * (1 + carga * .06 + fuego * .10), reloj, carga, fuego, boom < 3 ? boom : -1);
+    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.translate(W / 2, H * .42);
+    planetas.forEach((p, i) => {
+      p.a += dt * p.v * (quieto ? 0 : 1); p.x = Math.cos(p.a) * W * .47 * p.r; p.y = Math.sin(p.a) * H * .33 * p.r; p.tam = .92 + Math.sin(p.a) * .30;
+      p.tira += ((pulsa && carga > i * .07 ? 1 : 0) - p.tira) * Math.min(1, dt * (pulsa ? 2.6 : 5));
+    });
+    // Los de detrás primero, y el sol los tapa
+    const orden = [...planetas].sort((p, q) => p.y - q.y); orden.filter(p => p.y < 0).forEach(planeta);
+    c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.beginPath(); c.arc(0, 0, radio * (1 + carga * .06 + fuego * .10), 0, 7); c.fill();
+    c.globalCompositeOperation = 'lighter'; planetas.forEach(p => p.tira > .02 && rio(p));
+    chispas = chispas.filter(m => (m.vida -= dt) > 0); if (lleno && !quieto && chispas.length < 60) { const a = Math.random() * 6.28, v = radio * (.25 + Math.random() * .7); chispas.push({ x: Math.cos(a) * radio, y: Math.sin(a) * radio, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1 + Math.random() * 1.6 }); }
+    c.lineCap = 'round'; for (const m of chispas) { m.x += m.vx * dt; m.y += m.vy * dt; m.vx *= 1 - dt * .9; m.vy *= 1 - dt * .9; c.globalAlpha = Math.min(1, m.vida); c.strokeStyle = '#ffc46b'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(m.x - m.vx * .035, m.y - m.vy * .035); c.stroke(); }
+    c.globalCompositeOperation = 'source-over';
+    trozos = trozos.filter(o => (o.vida -= dt) > 0);
+    for (const o of trozos) { o.d += o.v * dt; o.g += o.w * dt; const x = Math.cos(o.a) * o.d, y = Math.sin(o.a) * o.d; c.save(); c.translate(x, y); c.rotate(o.g); c.globalAlpha = Math.min(1, o.vida * 1.5); c.beginPath(); o.p.forEach(([a, l], i) => c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * l * o.t, Math.sin(a) * l * o.t)); c.closePath(); const q = c.createLinearGradient(-o.t, 0, o.t, 0); q.addColorStop(0, '#ff8a2e'); q.addColorStop(.35, '#4a2a22'); q.addColorStop(1, '#17111a'); c.fillStyle = q; c.fill(); c.restore(); }
+    c.globalAlpha = 1; orden.filter(p => p.y >= 0).forEach(planeta);
+    if (va) requestAnimationFrame(pinta);
   };
-  const empieza = () => { if (lleno) { lleno = false; carga = 0; } pulsa = true; pista.textContent = 'No sueltes…'; };
+  const empieza = () => { if (lleno) { lleno = false; carga = 0; boom = -1; } pulsa = true; pista.textContent = 'No sueltes…'; };
   const suelta = () => { if (pulsa) { pulsa = false; pista.textContent = 'Casi. Mantén pulsado el sol'; } };
   sol.addEventListener('pointerdown', e => { sol.setPointerCapture(e.pointerId); empieza(); });
   ['pointerup', 'pointercancel', 'blur'].forEach(n => sol.addEventListener(n, suelta));
@@ -152,7 +179,7 @@ puertas.forEach(p => {
 
 // Tráileres: un botón grande, y solo suena uno a la vez
 $$('.cine').forEach(f => {
-  const v = $('video', f); $('.play', f).addEventListener('click', () => { v.play(); v.focus(); });
+  const v = $('video', f); $('.play', f).addEventListener('click', () => { v.play(); v.focus({ preventScroll: true }); });
   v.addEventListener('play', () => { f.classList.add('va'); $$('video').forEach(o => o !== v && o.pause()); });
   visible(f, s => { if (!s) v.pause(); });
 });
@@ -172,4 +199,33 @@ $('[href="#avance-casa"]').addEventListener('click', () => $('#avance-casa .play
 {
   const g = $('.gigante'), l = $$('span', g);
   if (!quieto) $('.estudio').addEventListener('pointermove', e => l.forEach(s => { const r = s.getBoundingClientRect(), k = Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / (innerWidth * .32)); s.style.setProperty('--w', 70 + k * 50); }));
+}
+
+// Como una presentación: cada golpe de rueda o de tecla pasa una pantalla. En móvil y tableta lo hace el CSS
+if (!matchMedia('(hover:none) and (pointer:coarse)').matches) {
+  const hojas = $$('.pantalla'), visor = $('.visor'), tope = h => Math.round(h.getBoundingClientRect().top + scrollY), cabe = h => h.offsetHeight <= innerHeight + 60;
+  let libre = 0, ultimo = 0, previo = 0, suma = 0, usado = false, actual = 0, medida = 0;
+  const donde = y => Math.max(0, hojas.findLastIndex(h => tope(h) <= y));
+  const ve = y => { libre = performance.now() + 650; scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' }); };
+  const pasa = dir => {
+    const i = donde(scrollY + 4), h = hojas[i], ini = tope(h), fin = ini + h.offsetHeight - innerHeight;
+    if (!cabe(h) && (dir > 0 ? scrollY < fin - 4 : scrollY > ini + 4)) return ve(dir > 0 ? Math.min(fin, scrollY + innerHeight * .8) : Math.max(ini, scrollY - innerHeight * .8));   // más alta que la ventana: se recorre por dentro
+    const j = Math.min(hojas.length - 1, Math.max(0, dir < 0 && scrollY > ini + 4 ? i : i + dir)); actual = j; ve(tope(hojas[j]));
+  };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || visor.open || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) * (e.deltaMode ? 40 : 1), t = performance.now(), pausa = t - ultimo > 160;
+    if (pausa) { usado = false; suma = 0; } else if (t > libre && d >= 80 && d >= previo) usado = false;   // la inercia del panel táctil va a menos y no cuenta; una rueda que sigue girando, sí
+    ultimo = t; previo = d; if (t < libre || usado) { usado = true; return; }
+    if ((suma += d) >= 30) { suma = 0; usado = true; pasa(Math.sign(e.deltaY)); }
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+    if (!dir || visor.open || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,video') || (e.key === ' ' && e.target.closest('button,a'))) return;
+    e.preventDefault(); if (performance.now() > libre) pasa(dir);
+  });
+  // Si te quedas a medias (barra lateral, tabulador), se coloca sola; y al cambiar el tamaño de la ventana, sigues donde estabas
+  addEventListener('scrollend', () => { const i = donde(scrollY + innerHeight / 2), h = hojas[i]; actual = i; if (cabe(h) && Math.abs(tope(h) - scrollY) > 3) ve(tope(h)); });
+  addEventListener('resize', () => { clearTimeout(medida); medida = setTimeout(() => { if (cabe(hojas[actual])) scrollTo({ top: tope(hojas[actual]), behavior: 'auto' }); }, 160); });
 }
