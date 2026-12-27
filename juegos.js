@@ -183,7 +183,6 @@ $$('.cine').forEach(f => {
   v.addEventListener('play', () => { f.classList.add('va'); $$('video').forEach(o => o !== v && o.pause()); });
   visible(f, s => { if (!s) v.pause(); });
 });
-$('[href="#avance-casa"]').addEventListener('click', () => $('#avance-casa .play').click());
 
 // Capturas ampliadas
 {
