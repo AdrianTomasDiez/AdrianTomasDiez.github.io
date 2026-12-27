@@ -12,7 +12,7 @@ h1,h2,h3 { font-weight:850; font-stretch:75%; line-height:.95; letter-spacing:-.
 
 .barra { position:fixed; z-index:20; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:18px var(--lado); transition:background .3s; }
 .barra.solida { background:var(--tinta); }
-.barra:not(.solida) nav { text-shadow:0 1px 10px #000b; }
+.barra:not(.solida) nav { text-shadow:0 0 3px #000,0 1px 12px #000; }
 .barra a { text-decoration:none; font-weight:600; }
 .barra nav { display:flex; gap:clamp(14px,2.4vw,34px); }
 .barra nav a { background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat; transition:background-size .3s var(--salida); padding:4px 0; }
@@ -36,6 +36,7 @@ h1,h2,h3 { font-weight:850; font-stretch:75%; line-height:.95; letter-spacing:-.
 .puerta { flex:1 1 0; min-width:0; position:relative; overflow:hidden; background:var(--c); cursor:pointer; transition:flex-grow .75s var(--salida); }
 .puerta.abierta { flex-grow:6.5; cursor:auto; }
 .puerta>img { position:absolute; inset:0; left:50%; height:100%; width:max(100%,62vw); max-width:none; object-fit:cover; transform:translateX(-50%) scale(1.06); transition:filter .5s,transform 1.4s var(--salida); }
+.puerta[data-ir=demiurgo]>img,.puerta[data-ir=igorsouls]>img { object-position:72%; }
 .puerta:not(.abierta)>img { filter:saturate(.55) brightness(.62); }
 .puerta:not(.abierta):hover>img { filter:none; }
 .puerta.abierta>img { transform:translateX(-50%); }
@@ -61,8 +62,7 @@ h1,h2,h3 { font-weight:850; font-stretch:75%; line-height:.95; letter-spacing:-.
 dl div { display:flex; justify-content:space-between; gap:20px; padding:11px 0; border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent); }
 dt { opacity:.78; } dd { font-weight:650; text-align:right; }
 .cine { position:relative; scroll-margin-top:90px; margin:clamp(40px,6vw,90px) auto 0; width:min(1240px,100% - 2*var(--lado)); }
-.cine video { width:100%; aspect-ratio:1280/536; object-fit:cover; background:#000; }
-.casa .cine video { aspect-ratio:16/9; }
+.cine video { width:100%; aspect-ratio:16/9; object-fit:cover; background:#000; }
 .cine figcaption { margin-top:12px; opacity:.85; }
 .play { position:absolute; inset:0 0 38px; }
 .play::before { content:""; position:absolute; left:50%; top:50%; width:clamp(74px,9vw,124px); aspect-ratio:1; translate:-50% -50%; background:var(--rojo); transition:scale .35s var(--salida); }
@@ -83,6 +83,7 @@ dt { opacity:.78; } dd { font-weight:650; text-align:right; }
 .sol .fuego { opacity:var(--v); filter:brightness(1.15); }
 .planetas img { position:absolute; left:50%; top:42%; width:clamp(48px,7.4vw,112px); margin:calc(clamp(48px,7.4vw,112px)/-2); will-change:transform; pointer-events:none; }
 .demiurgo .pista { position:absolute; bottom:34px; left:0; right:0; text-align:center; padding:0 20px; }
+.cine + .mundos { margin-top:clamp(40px,6vw,80px); }
 .mundos { display:flex; height:clamp(320px,46vw,620px); }
 .mundos button { flex:1; min-width:0; transition:flex-grow .7s var(--salida); }
 .mundos button:hover,.mundos button:focus-visible { flex-grow:3.4; }
@@ -168,6 +169,7 @@ dt { opacity:.78; } dd { font-weight:650; text-align:right; }
 .racha i { width:44px; height:8px; background:#fff4; } .racha i.on { background:var(--acento); }
 .arena.golpe { animation:tiembla .08s 5 alternate; }
 .mosaico { display:grid; grid-template-columns:1.7fr 1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:12px; padding:0 var(--lado); height:clamp(420px,50vw,760px); }
+.cine + .mosaico { margin-top:clamp(40px,6vw,80px); }
 .mosaico button:nth-child(1) { grid-row:span 2; } .mosaico button:nth-child(2) { grid-column:span 2; }
 
 /* Estudio */
@@ -198,7 +200,7 @@ dt { opacity:.78; } dd { font-weight:650; text-align:right; }
   @keyframes abre2 { from { flex-basis:100svh; } }
   .roja h1 { position:static; writing-mode:horizontal-tb; transform:none; font-size:29vw; font-stretch:100%; line-height:.8; margin:0 0 14px -.04em; } .roja p { min-height:0; }
   .puerta { flex:0 0 10.5svh; transition:flex-basis .6s var(--salida); } .puerta.abierta { flex:0 0 36svh; }
-  .puerta>img { width:100%; }
+  .puerta>img { width:100%; } .puerta[data-ir=demiurgo]>img { object-position:30%; }
   .canto { writing-mode:horizontal-tb; transform:none; padding:0 var(--lado); justify-content:flex-start; }
   .dentro { width:100%; padding:0 var(--lado) 20px; } .dentro h2 { font-size:15vw; } .dentro p { margin-bottom:14px; font-size:1.08rem; }
   .ficha,.local,.dos { grid-template-columns:minmax(0,1fr); }
