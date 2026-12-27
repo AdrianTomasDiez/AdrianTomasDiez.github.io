@@ -1,29 +1,12 @@
-# Portfolio de Juegos Indie — Adrián Tomás Diez
+# AT33 — web del estudio
 
-Web estática lista para **GitHub Pages** sin compilación ni dependencias.
+Web estática (HTML, CSS y JavaScript, sin instalar nada) publicada en https://adriantomasdiez.github.io/
 
-## Juegos incluidos
-- **Demiurgo** (Unreal Engine 5.9)
-- **KoroVerse** (Godot 4.8)
-- **IgorSouls** (Unreal Engine 5.9, en desarrollo)
+- `index.html`: los textos y las secciones de cada juego.
+- `estilo.css`: colores, tamaños y animaciones.
+- `juegos.js`: los minijuegos (sol, día y noche, tragaperras, parry), tráileres y capturas ampliadas.
+- `assets/`: imágenes, vídeos y sonidos, ya reducidos para la web.
 
-## Cómo publicarlo en GitHub Pages
-1. Crea el repositorio **`AdrianTomasDiez.github.io`** en tu cuenta de GitHub.
-2. Sube esta carpeta a la rama `main`:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Portfolio inicial de juegos indie"
-   git branch -M main
-   git remote add origin https://github.com/AdrianTomasDiez/AdrianTomasDiez.github.io.git
-   git push -u origin main
-   ```
-3. En **Settings → Pages**, selecciona *Deploy from a branch* → `main` / `/ (root)`.
-4. Tu web quedará en `https://adriantomasdiez.github.io/`.
+Para verla en el ordenador: `python -m http.server 8733` en esta carpeta y abrir http://localhost:8733
 
-## Cómo activar los botones de descarga
-Sube el `.zip` de cada juego a **GitHub Releases** de su propio repositorio (GitHub Pages tiene límite de 100 MB por archivo, mientras que **Releases permite hasta 2 GB por archivo**):
-- `https://github.com/AdrianTomasDiez/Demiurgo/releases/latest`
-- `https://github.com/AdrianTomasDiez/KoroVerse/releases/latest`
-
-Puedes ajustar los enlaces directamente en `app.js` (`downloadUrl`).
+**Cuando La Casa Gana se pueda descargar:** en su sección de `index.html`, añade el botón «Descargar gratis» como el de Demiurgo y cambia «En desarrollo» por «Gratis para Windows» en su puerta.

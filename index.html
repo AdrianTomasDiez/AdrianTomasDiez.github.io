@@ -1,145 +1,200 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AT33 — Independent Game Studio</title>
-  <meta name="description" content="AT33. Estudio independiente de videojuegos. Demiurgo, KoroVerse e IgorSouls." />
-  <link rel="icon" type="image/svg+xml" href="assets/at33-logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AT33 · Estudio de videojuegos independiente</title>
+<meta name="description" content="AT33 hace videojuegos para Windows. Demiurgo, KoroVerse, La Casa Gana e IgorSouls: fotos, tráileres y descarga gratis.">
+<meta name="theme-color" content="#e8352e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AT33 · Estudio de videojuegos independiente">
+<meta property="og:description" content="Cuatro juegos, cuatro mundos. Entra en uno.">
+<meta property="og:url" content="https://adriantomasdiez.github.io/">
+<meta property="og:image" content="https://adriantomasdiez.github.io/assets/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/at33-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <header class="topbar" id="topbar">
-    <a class="wordmark" href="#inicio">
-      AT33<span class="wm-dot">.</span>
-    </a>
-    <nav class="nav">
-      <a href="#catalogo">Juegos</a>
-      <a href="#galeria">Archivo</a>
-      <a href="#estudio">Estudio</a>
-      <a href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">itch.io ↗</a>
-      <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
-  </header>
+<a class="saltar" href="#juegos">Saltar a los juegos</a>
 
-  <main>
-    <!-- FULL-BLEED CINEMATIC HERO -->
-    <section id="inicio" class="hero">
-      <div class="hero-slides" id="hero-slides"></div>
-      <div class="hero-vignette"></div>
-      <div class="hero-content">
-        <div class="hero-left">
-          <p class="eyebrow" id="hero-meta">01 / EN EXCLUSIVA — WINDOWS</p>
-          <h1 class="hero-title" id="hero-title">DEMIURGO</h1>
-          <p class="hero-sub" id="hero-sub">
-            Exploración cósmica y escala planetaria. Cinco mundos por reconstruir hasta encender el sol.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" id="hero-primary" href="#demiurgo">Ver ficha</a>
-            <a class="btn btn-line" id="hero-secondary" href="https://github.com/AdrianTomasDiez/Demiurgo/releases/latest" target="_blank" rel="noopener">Descargar v1.0.0</a>
-          </div>
-        </div>
-        <div class="hero-pager" id="hero-pager" aria-label="Cambiar juego destacado"></div>
-      </div>
-    </section>
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="AT33, volver al inicio">AT33</a>
+  <nav aria-label="Principal">
+    <a href="#juegos">Juegos</a>
+    <a href="#estudio">Estudio</a>
+    <a class="fuera" href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">itch.io</a>
+    <a class="fuera" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
 
-    <!-- STUDIO STATEMENT STRIP -->
-    <section class="statement">
-      <p class="eyebrow">Estudio Independiente</p>
-      <p class="statement-text">
-        Desarrollamos videojuegos completos desde cero — diseño, código, modelado, audio e iluminación —
-        combinando dirección creativa humana y flujos de trabajo experimentales con Claude.
-      </p>
-    </section>
+<main>
+<!-- Las puertas: cada juego es una y se abre al pasar por encima -->
+<section class="puertas" id="inicio">
+  <div class="roja">
+    <h1>AT33</h1>
+    <p>Hacemos videojuegos. Detrás de cada puerta hay uno.</p>
+  </div>
+  <article class="puerta abierta" data-ir="demiurgo" style="--c:#0c7f78">
+    <img src="assets/demiurgo/cuprea.webp" alt="" fetchpriority="high">
+    <button class="canto" aria-label="Abrir Demiurgo">Demiurgo</button>
+    <div class="dentro"><p class="estado">Gratis para Windows</p><h2>Demiurgo</h2><p>Enciende un sol apagado, planeta a planeta.</p><a class="boton" href="#demiurgo">Entrar</a></div>
+  </article>
+  <article class="puerta" data-ir="koroverse" style="--c:#4b3a78">
+    <img src="assets/koro/plaza.webp" alt="">
+    <button class="canto" aria-label="Abrir KoroVerse">KoroVerse</button>
+    <div class="dentro"><p class="estado">Gratis para Windows</p><h2>KoroVerse</h2><p>Un mundo de píxeles al que le han robado la música.</p><a class="boton" href="#koroverse">Entrar</a></div>
+  </article>
+  <article class="puerta" data-ir="la-casa-gana" style="--c:#7d1f1a">
+    <img src="assets/casa/garaje.webp" alt="">
+    <button class="canto" aria-label="Abrir La Casa Gana">La Casa Gana</button>
+    <div class="dentro"><p class="estado">En desarrollo</p><h2>La Casa Gana</h2><p>Un casino ilegal en el garaje de tu abuela.</p><a class="boton" href="#la-casa-gana">Entrar</a></div>
+  </article>
+  <article class="puerta" data-ir="igorsouls" style="--c:#3b1650">
+    <img src="assets/igor/feria.webp" alt="">
+    <button class="canto" aria-label="Abrir IgorSouls">IgorSouls</button>
+    <div class="dentro"><p class="estado">En desarrollo</p><h2>IgorSouls</h2><p>Juguetes olvidados, y muy enfadados.</p><a class="boton" href="#igorsouls">Entrar</a></div>
+  </article>
+</section>
 
-    <!-- EDITORIAL GAME SHOWCASE BANDS -->
-    <section id="catalogo" class="catalogo"></section>
+<div id="juegos">
+<!-- DEMIURGO: mantener pulsado enciende el sol -->
+<section class="juego demiurgo" id="demiurgo">
+  <div class="sistema">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="titular">Demiurgo</h2>
+    <button class="sol" aria-describedby="sol-pista">
+      <img src="assets/demiurgo/sol_0.webp" alt="" width="600" height="600"><img class="fuego" src="assets/demiurgo/sol_100.webp" alt="" width="600" height="600">
+      <span class="oculto">Mantén pulsado para encender el sol</span>
+    </button>
+    <div class="planetas" aria-hidden="true"></div>
+    <p class="pista" id="sol-pista" role="status">Mantén pulsado el sol</p>
+  </div>
+  <div class="ficha">
+    <div class="cuento">
+      <p class="grande">Eres un dios recién nacido, pequeño y con hambre.</p>
+      <p>Absorbes la roca, creces y saltas al planeta siguiente. Cinco mundos te separan de volver a encender el sol. No hay muertes ni castigos, y nadie te mete prisa.</p>
+    </div>
+    <dl><div><dt>Estado</dt><dd>Terminado, v1.0.0</dd></div><div><dt>Para</dt><dd>Windows 10 y 11</dd></div><div><dt>Ocupa</dt><dd>702 MB</dd></div><div><dt>Hecho con</dt><dd>Unreal Engine 5.9</dd></div></dl>
+    <p class="botones"><a class="boton lleno" href="https://github.com/AdrianTomasDiez/Demiurgo/releases/latest" target="_blank" rel="noopener">Descargar gratis</a><a class="boton" href="https://adriantomasdiez.itch.io/demiurgo" target="_blank" rel="noopener">Ver en itch.io</a></p>
+  </div>
+  <div class="mundos" aria-label="Los cinco planetas">
+    <button data-foto="assets/demiurgo/herrumbre.webp" data-pie="Herrumbre, el planeta de hierro. Captura del juego"><img src="assets/demiurgo/herrumbre.webp" alt="Desierto naranja con rocas redondeadas" loading="lazy"><span>Herrumbre</span></button>
+    <button data-foto="assets/demiurgo/cuprea.webp" data-pie="Cuprea, el planeta de cobre. Captura del juego"><img src="assets/demiurgo/cuprea.webp" alt="Torres de cobre en espiral bajo un cielo verde" loading="lazy"><span>Cuprea</span></button>
+    <button data-foto="assets/demiurgo/tizon.webp" data-pie="Tizón, el planeta de carbono. Captura del juego"><img src="assets/demiurgo/tizon.webp" alt="Rocas negras bajo una cúpula azul" loading="lazy"><span>Tizón</span></button>
+    <button data-foto="assets/demiurgo/aurea.webp" data-pie="Áurea, el planeta de oro. Captura del juego"><img src="assets/demiurgo/aurea.webp" alt="Dunas doradas con pepitas de oro gigantes" loading="lazy"><span>Áurea</span></button>
+    <button data-foto="assets/demiurgo/prisma.webp" data-pie="Prisma, el planeta de diamante. Captura del juego"><img src="assets/demiurgo/prisma.webp" alt="Cristales morados bajo una cúpula rosa" loading="lazy"><span>Prisma</span></button>
+  </div>
+  <figure class="cine"><video controls preload="none" playsinline poster="assets/demiurgo/ilu_1.webp" src="assets/video/demiurgo.mp4"></video><button class="play" aria-label="Ver el tráiler de Demiurgo"></button><figcaption>Tráiler, 48 segundos. Hecho con ilustraciones animadas.</figcaption></figure>
+</section>
 
-    <!-- CONTACT SHEET GALLERY -->
-    <section id="galeria" class="gallery-section">
-      <div class="section-bar">
-        <div>
-          <p class="eyebrow">Archivo visual</p>
-          <h2>Capturas</h2>
-        </div>
-        <div class="filters" id="gallery-filters">
-          <button class="filter active" data-filter="all">Todas</button>
-          <button class="filter" data-filter="demiurgo">Demiurgo</button>
-          <button class="filter" data-filter="koroverse">KoroVerse</button>
-          <button class="filter" data-filter="igorsouls">IgorSouls</button>
-        </div>
-      </div>
-      <div class="contact-grid" id="gallery-grid"></div>
-    </section>
+<!-- KOROVERSE: del día a la noche -->
+<section class="juego koroverse" id="koroverse" style="--n:35">
+  <div class="cielo">
+    <h2><img class="logo" src="assets/koro/logo.png" alt="KoroVerse" width="372" height="56"></h2>
+    <div class="ventana">
+      <img src="assets/koro/dia.webp" alt="El mismo claro del bosque de día y de noche" width="1280" height="720"><img class="noche" src="assets/koro/noche.webp" alt="" width="1280" height="720">
+      <input type="range" min="0" max="100" value="35" aria-label="Pasar del día a la noche"><i class="astro" aria-hidden="true"></i>
+    </div>
+    <p class="pista">Arrastra para que se haga de noche</p>
+  </div>
+  <div class="ficha">
+    <div class="cuento">
+      <p class="grande">Cuando cae la noche, el bosque cambia. Los jefes, no: siguen de mal humor.</p>
+      <p>Un RPG de aventura en pixel-art, con ocho clases, seis razas y nueve regiones. Todo está hecho para el juego: los personajes, la letra y la música.</p>
+    </div>
+    <dl><div><dt>Estado</dt><dd>Terminado, v1.0.0</dd></div><div><dt>Para</dt><dd>Windows 10 y 11</dd></div><div><dt>Ocupa</dt><dd>60 MB</dd></div><div><dt>Hecho con</dt><dd>Godot 4.8</dd></div></dl>
+    <p class="botones"><a class="boton lleno" href="https://github.com/AdrianTomasDiez/KoroVerse/releases/latest" target="_blank" rel="noopener">Descargar gratis</a><a class="boton" href="https://adriantomasdiez.itch.io/koroverse" target="_blank" rel="noopener">Ver en itch.io</a></p>
+  </div>
+  <div class="jefes">
+    <div class="jefe"><i class="bicho" aria-hidden="true"></i><div aria-live="polite"><p class="frase"></p><h3></h3><p class="cargo"></p></div></div>
+    <div class="fila" role="group" aria-label="Los nueve jefes"></div>
+  </div>
+  <figure class="cine"><video controls preload="none" playsinline poster="assets/koro/ilu_1.webp" src="assets/video/koroverse.mp4"></video><button class="play" aria-label="Ver el tráiler de KoroVerse"></button><figcaption>Tráiler, 48 segundos. Hecho con ilustraciones animadas.</figcaption></figure>
+</section>
 
-    <!-- STUDIO / MANIFESTO -->
-    <section id="estudio" class="studio-section">
-      <div class="studio-grid">
-        <div>
-          <p class="eyebrow">Sobre AT33</p>
-          <h2>Un estudio pequeño.<br />Mundos completos.</h2>
-        </div>
-        <div class="studio-copy">
-          <p>
-            Cada proyecto publicado bajo <strong>AT33</strong> nace como una obra completa y jugable,
-            sin depender de tiendas de assets ni plantillas genéricas. Trabajamos con Unreal Engine 5.9,
-            Godot 4.8, Blender 5.2, C++ y Python.
-          </p>
-          <p class="smartscreen-note">
-            Todas las descargas son gratuitas a través de <strong>GitHub Releases</strong> e <strong>itch.io</strong>.
-            Si Windows SmartScreen muestra un aviso preventivo por tratarse de un ejecutable indie sin firma comercial,
-            pulsa <em>«Más información» → «Ejecutar de todas formas»</em>.
-          </p>
-          <div class="studio-links">
-            <a href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">Perfil itch.io ↗</a>
-            <a href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">Perfil GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>AT33<span class="wm-dot">.</span> — © 2026</span>
-    <span>Unreal Engine 5.9 · Godot 4.8 · Blender 5.2</span>
-    <a href="#inicio">Volver arriba ↑</a>
-  </footer>
-
-  <!-- MODAL LORE / FICHA TÉCNICA -->
-  <div id="lore-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close aria-label="Cerrar">×</button>
-      <p class="eyebrow" id="lm-eyebrow"></p>
-      <h3 id="lm-title"></h3>
-      <div class="lm-cols">
-        <div>
-          <p class="lm-label">Sinopsis</p>
-          <p id="lm-desc"></p>
-          <p class="lm-label">Lore</p>
-          <p id="lm-lore"></p>
-        </div>
-        <div>
-          <p class="lm-label">Características</p>
-          <ul id="lm-features"></ul>
-          <p class="lm-label">Ficha técnica</p>
-          <dl id="lm-specs"></dl>
-        </div>
-      </div>
-      <div class="lm-actions" id="lm-actions"></div>
+<!-- LA CASA GANA: la tragaperras -->
+<section class="juego casa" id="la-casa-gana">
+  <div class="local">
+    <div class="maquina">
+      <h2><img class="logo" src="assets/casa/logo.webp" alt="La Casa Gana" width="900" height="620"></h2>
+      <div class="rodillos" aria-hidden="true"><div></div><div></div><div></div></div>
+      <p class="marcador" role="status">Tira de la palanca</p>
+      <button class="palanca" aria-label="Tirar de la palanca"><i></i></button>
+    </div>
+    <div class="cuento">
+      <p class="grande">Vuelves al pueblo sin un euro. Tu abuela tiene un garaje, y una idea.</p>
+      <p>Montas un casino ilegal en primera persona. Repartes cartas, sisas cuando no miran, echas a los tramposos por la puerta y, si llega la policía, aquello es un club de lectura.</p>
+      <p class="caja">En la lata de la abuela: <b>0 €</b></p>
+      <p class="botones"><a class="boton lleno" href="#avance-casa">Ver el avance</a><button class="boton sonido" aria-pressed="false">Activar sonido</button></p>
+      <p class="nota">En desarrollo para Windows, con Unreal Engine 5.9. Es una sátira para adultos: no se juega con dinero de verdad.</p>
     </div>
   </div>
-
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button class="modal-close" id="lb-close" aria-label="Cerrar">×</button>
-    <img id="lb-img" src="" alt="" />
-    <p id="lb-cap"></p>
+  <div class="album">
+    <h3>Los clientes</h3>
+    <p>Cada vecino tiene su manía. Dale la vuelta al cromo.</p>
+    <div class="cromos"></div>
   </div>
+  <figure class="cine" id="avance-casa"><video controls preload="none" playsinline poster="assets/casa/mesa.webp" src="assets/video/lacasagana.mp4"></video><button class="play" aria-label="Ver el avance de La Casa Gana"></button><figcaption>Avance, 26 segundos. Imágenes y música del juego.</figcaption></figure>
+  <div class="tira" tabindex="0" aria-label="Capturas de La Casa Gana">
+    <button data-foto="assets/casa/plaza.webp" data-pie="La plaza, con el Gran Casino al fondo"><img src="assets/casa/plaza.webp" alt="Plaza de noche con un casino iluminado en la colina" loading="lazy"></button>
+    <button data-foto="assets/casa/vuelo.webp" data-pie="El Yoni, saliendo del local"><img src="assets/casa/vuelo.webp" alt="Un vecino sale volando por la plaza" loading="lazy"></button>
+    <button data-foto="assets/casa/caracoles.webp" data-pie="Carreras de caracoles"><img src="assets/casa/caracoles.webp" alt="Seis caracoles compiten sobre una mesa" loading="lazy"></button>
+    <button data-foto="assets/casa/abuela.webp" data-pie="La abuela, vigilando"><img src="assets/casa/abuela.webp" alt="Una abuela sentada en su mecedora" loading="lazy"></button>
+    <button data-foto="assets/casa/palanca.webp" data-pie="Viene la policía: la mesa se da la vuelta"><img src="assets/casa/palanca.webp" alt="La mesa de juego gira para esconderse" loading="lazy"></button>
+    <button data-foto="assets/casa/calle.webp" data-pie="La calle, de noche"><img src="assets/casa/calle.webp" alt="Calle de pueblo de noche" loading="lazy"></button>
+    <button data-foto="assets/casa/sisar.webp" data-pie="Repartiendo. Y sisando"><img src="assets/casa/sisar.webp" alt="Partida de cartas en una mesa de ping-pong" loading="lazy"></button>
+  </div>
+</section>
 
-  <script src="app.js"></script>
+<!-- IGORSOULS: el parry -->
+<section class="juego igor" id="igorsouls">
+  <div class="arena">
+    <img class="fondo" src="assets/igor/feria2.webp" alt="" loading="lazy">
+    <h2 class="titular">IgorSouls</h2>
+    <button class="duelo"><i class="diana"></i><i class="aro"></i><span>Empezar</span></button>
+    <p class="pista" role="status">Pulsa cuando el aro toque el círculo</p>
+    <p class="racha" aria-hidden="true"><i></i><i></i><i></i></p>
+  </div>
+  <div class="ficha">
+    <div class="cuento">
+      <p class="grande">Un niño dejó de jugar. Sus juguetes no se lo han perdonado.</p>
+      <p>Eres Garabato, el último dibujo que quedó atrás. Esquiva, para el golpe en el momento justo y rompe la postura del rival, en cuatro zonas con tres jefes.</p>
+    </div>
+    <dl><div><dt>Estado</dt><dd>En desarrollo</dd></div><div><dt>Para</dt><dd>Windows</dd></div><div><dt>Hecho con</dt><dd>Unreal Engine 5.9</dd></div></dl>
+  </div>
+  <div class="mosaico">
+    <button data-foto="assets/igor/villa.webp" data-pie="Villa Caramelo. Imagen en desarrollo"><img src="assets/igor/villa.webp" alt="Calle de casas de chocolate al atardecer" loading="lazy"></button>
+    <button data-foto="assets/igor/feria.webp" data-pie="La Feria. Imagen en desarrollo"><img src="assets/igor/feria.webp" alt="Feria nocturna llena de bombillas" loading="lazy"></button>
+    <button data-foto="assets/igor/barrio.webp" data-pie="Barrio de Juguete. Imagen en desarrollo"><img src="assets/igor/barrio.webp" alt="Patio de piezas de juguete" loading="lazy"></button>
+    <button data-foto="assets/igor/desvan.webp" data-pie="El Desván. Imagen en desarrollo"><img src="assets/igor/desvan.webp" alt="Pasillo de cartón pintado a mano" loading="lazy"></button>
+  </div>
+</section>
+</div>
+
+<!-- ESTUDIO -->
+<section class="estudio" id="estudio">
+  <div class="dos">
+    <div>
+      <h2>Un estudio pequeño que termina lo que empieza.</h2>
+      <p>AT33 es un estudio independiente. Diseñamos, probamos y volvemos a hacer cada juego hasta que apetece quedarse un rato más. Trabajamos con Unreal Engine, Godot, Blender y Claude.</p>
+    </div>
+    <div>
+      <h3>Para jugar</h3>
+      <ol><li>Descarga el juego. Es gratis.</li><li>Descomprime el archivo y abre el programa.</li><li>Si Windows avisa de que no lo conoce, pulsa «Más información» y «Ejecutar de todas formas». Pasa con los juegos que no pagan un certificado.</li></ol>
+      <p class="botones"><a class="boton" href="https://adriantomasdiez.itch.io" target="_blank" rel="noopener">Seguirnos en itch.io</a><a class="boton" href="https://github.com/AdrianTomasDiez" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </div>
+  <p class="gigante" aria-hidden="true"><span>A</span><span>T</span><span>3</span><span>3</span></p>
+  <footer><span>© 2026 AT33</span><a href="#inicio">Volver arriba</a></footer>
+</section>
+</main>
+
+<dialog class="visor" aria-label="Captura ampliada"><img alt=""><p></p><button class="ant" aria-label="Anterior">←</button><button class="sig" aria-label="Siguiente">→</button><button class="cerrar">Cerrar</button></dialog>
+<script src="juegos.js"></script>
 </body>
 </html>
