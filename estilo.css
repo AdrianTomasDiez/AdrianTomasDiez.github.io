@@ -1,7 +1,7 @@
 :root { --barra:62px; --rojo:#e8352e; --tinta:#160d12; --hueso:#f7f1e6; --lado:clamp(20px,5vw,84px); --salida:cubic-bezier(.2,.8,.2,1); }
 *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; background:var(--rojo); }
-@media (hover:none) and (pointer:coarse) { html { scroll-snap-type:y mandatory; } }
+
 body { font:400 1.0625rem/1.6 Archivo,"Segoe UI",Arial,sans-serif; color:var(--hueso); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
 img,video,canvas { display:block; max-width:100%; }
 button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
@@ -216,8 +216,10 @@ dt { opacity:.78; } dd { font-weight:650; text-align:right; }
   .cromos { grid-template-columns:repeat(4,1fr); } .cromos .cromo { font-size:1rem; }
   .mosaico { grid-template-columns:1fr 1fr; grid-template-rows:none; grid-auto-rows:32vw; height:auto; } .mosaico button:nth-child(1) { grid-row:auto; grid-column:span 2; }
   .mosaico { grid-auto-rows:auto; } .mosaico button { aspect-ratio:16/9; } .grandes .tira button { height:min(52svh,86vw); aspect-ratio:auto; width:78vw; } .local { gap:22px; } .maquina { width:min(100% - 74px,30svh); padding:16px; }
-  .tira { margin-top:3svh; } .tira button { height:19svh; } .ficha dl>div { padding:.45em 0; } .dos { gap:20px; } .dos .boton { margin-bottom:0; } .dos p,.dos li { margin-bottom:.5em; }
+  .demiurgo .pista { bottom:14px; line-height:1.35; } .tira { margin-top:3svh; } .tira button { height:19svh; } .ficha dl>div { padding:.45em 0; } .dos { gap:20px; } .dos .boton { margin-bottom:0; } .dos p,.dos li { margin-bottom:.5em; }
 }
+/* Táctil: el paso de pantallas lo hace el navegador. Sin barra en las galerías: si el dedo cae en ella, la página no baja */
+@media (hover:none) and (pointer:coarse) { html { scroll-snap-type:y mandatory; } .tira,.fila { scrollbar-width:none!important; } }
 @media (max-width:820px) { .mosaico button:nth-child(2) { grid-column:span 2; } }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
